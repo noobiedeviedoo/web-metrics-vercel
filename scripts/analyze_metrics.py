@@ -20,6 +20,7 @@ import csv
 import os
 import sys
 from collections import defaultdict
+from datetime import datetime, timezone
 from pathlib import Path
 
 import requests
@@ -27,6 +28,7 @@ import requests
 REPO_ROOT = Path(__file__).resolve().parent.parent
 TOTALS_CSV = REPO_ROOT / "daily_totals.csv"
 BREAKDOWN_CSV = REPO_ROOT / "daily_breakdown.csv"
+SPEED_CSV = REPO_ROOT / "speed_history.csv"
 ANALYSIS_PATH = REPO_ROOT / "weekly_analysis.txt"
 
 ANTHROPIC_API_URL = "https://api.anthropic.com/v1/messages"
@@ -38,6 +40,9 @@ MAX_TOTALS_DAYS = 28
 # El desglose por dimension solo se manda de la ultima semana - un desglose
 # de 4 semanas por 4 dimensiones seria demasiado ruido para un analisis breve.
 MAX_BREAKDOWN_DAYS = 7
+# Medidas de velocidad (fetch_speed.py, una por semana y dispositivo): las
+# ultimas 4 semanas bastan para ver si cambia algo.
+MAX_SPEED_WEEKS = 4
 
 PROMPT_TEMPLATE = """Eres un analista que le prepara a Miguel Ángel un resumen semanal breve sobre \
 el trafico de su web sastrephoto.com, a partir de datos de Vercel Web Analytics. Te paso un resumen \
@@ -70,6 +75,15 @@ explicitamente en vez de forzar una tendencia con muy poca muestra.
 
 --- desglose de la ultima semana por dimension (pagina, procedencia, pais, dispositivo) ---
 {breakdown_summary}
+
+--- velocidad de la portada (PageSpeed de Google, medida de laboratorio una vez por semana; mas antigua primero) ---
+{speed_summary}
+
+Sobre la velocidad: si hay medida de esta semana, dedicale UNA frase al final, en palabras sencillas \
+(Miguel no es tecnico en rendimiento): la nota de 0 a 100 en movil y cuanto tarda en verse la foto \
+principal en movil, y si ha cambiado respecto a la semana anterior. Estas medidas varian solas unos \
+puntos: solo habla de mejora o empeoramiento si la nota cambia 8 puntos o mas o el tiempo cambia 0,5 s \
+o mas; si no, di que sigue igual. Si no hay medida de esta semana, no hables de velocidad.
 
 Escribe solo el texto del analisis, sin ningun comentario tuyo antes o despues."""
 
@@ -114,6 +128,31 @@ def summarize_breakdown(path: Path, max_days: int = MAX_BREAKDOWN_DAYS) -> str:
     return "\n\n".join(bloques)
 
 
+def summarize_speed(path: Path, max_weeks: int = MAX_SPEED_WEEKS) -> str:
+    if not path.exists():
+        return "(sin medidas todavia)"
+    with path.open(newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    if not rows:
+        return "(sin medidas todavia)"
+    fechas = sorted({r.get("date_utc", "") for r in rows})[-max_weeks:]
+    nombres = {"mobile": "movil", "desktop": "escritorio"}
+    lineas = []
+    for r in sorted((r for r in rows if r.get("date_utc", "") in fechas), key=lambda r: (r["date_utc"], r["strategy"])):
+        partes = [f"{r['date_utc']} {nombres.get(r['strategy'], r['strategy'])}: nota {r.get('score') or '?'}/100"]
+        if r.get("lcp_ms"):
+            partes.append(f"foto principal visible en {int(r['lcp_ms']) / 1000:.1f} s")
+        if r.get("cls"):
+            partes.append(f"saltos de diseno (CLS) {r['cls']}")
+        if r.get("field_lcp_p75_ms"):
+            partes.append(f"visitantes reales: foto principal en {int(r['field_lcp_p75_ms']) / 1000:.1f} s")
+        lineas.append(", ".join(partes))
+    hoy = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    if fechas[-1] != hoy:
+        lineas.append(f"(no hay medida de hoy, {hoy}: no hables de velocidad esta semana)")
+    return "\n".join(lineas)
+
+
 def main():
     api_key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
     if not api_key:
@@ -123,6 +162,7 @@ def main():
 
     totals_summary = summarize_totals(TOTALS_CSV)
     breakdown_summary = summarize_breakdown(BREAKDOWN_CSV)
+    speed_summary = summarize_speed(SPEED_CSV)
 
     if totals_summary in ("(no existe todavia)", "(vacio)") and breakdown_summary in (
         "(no existe todavia)",
@@ -130,7 +170,9 @@ def main():
     ):
         sys.exit("Error: no hay CSV que analizar todavia (fetch_metrics.py deberia correr antes que este script).")
 
-    prompt = PROMPT_TEMPLATE.format(totals_summary=totals_summary, breakdown_summary=breakdown_summary)
+    prompt = PROMPT_TEMPLATE.format(
+        totals_summary=totals_summary, breakdown_summary=breakdown_summary, speed_summary=speed_summary
+    )
 
     print(f"Pidiendo el analisis a {model}...")
     resp = requests.post(

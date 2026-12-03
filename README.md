@@ -137,3 +137,21 @@ vercel-metrics-bot/
 ├── .gitattributes
 └── .gitignore
 ```
+
+## Velocidad de la portada (PageSpeed)
+
+Cada lunes, antes del analisis, `scripts/fetch_speed.py` mide la portada con
+la API de PageSpeed Insights de Google (movil y escritorio) y anade las
+medidas a `speed_history.csv`. El analisis dedica una frase a la velocidad y
+la compara con la semana anterior (solo habla de cambios grandes: estas
+medidas varian solas unos puntos). Si PageSpeed falla, el reporte sale igual
+sin esa frase.
+
+Necesita el secret `PAGESPEED_API_KEY` (gratis): en Google Cloud Console,
+crear un proyecto, activar "PageSpeed Insights API", crear una clave en
+"Credenciales" (restringida a esa API) y guardarla en GitHub, en Settings >
+Secrets and variables > Actions. Sin clave se usa el cupo compartido de
+Google, que suele estar agotado.
+
+Por que no Speed Insights de Vercel: su API de metricas no devuelve datos en
+el plan actual (probado el 2026-12-04).

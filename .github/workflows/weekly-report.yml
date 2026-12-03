@@ -60,6 +60,15 @@ jobs:
         if: steps.guard.outputs.skip != 'true'
         run: pip install -r requirements.txt
 
+      - name: Medir la velocidad de la portada (PageSpeed de Google)
+        if: steps.guard.outputs.skip != 'true'
+        # Nunca para el reporte: si PageSpeed falla, sale sin la parte de
+        # velocidad (el propio script ya sale con 0; esto es por si acaso).
+        continue-on-error: true
+        env:
+          PAGESPEED_API_KEY: ${{ secrets.PAGESPEED_API_KEY }}
+        run: python scripts/fetch_speed.py
+
       - name: Analizar los datos con la API de Claude
         if: steps.guard.outputs.skip != 'true'
         # continue-on-error: si esto falla (p.ej. la API de Anthropic caida)
@@ -87,6 +96,9 @@ jobs:
           git add .last_sent_week
           if [ -f weekly_analysis.txt ]; then
             git add weekly_analysis.txt
+          fi
+          if [ -f speed_history.csv ]; then
+            git add speed_history.csv
           fi
           if [ -f .last_sent_analysis_hash ]; then
             git add .last_sent_analysis_hash

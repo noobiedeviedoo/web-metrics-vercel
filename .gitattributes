@@ -1,2 +1,3 @@
 daily_totals.csv merge=union
 daily_breakdown.csv merge=union
+speed_history.csv merge=union
