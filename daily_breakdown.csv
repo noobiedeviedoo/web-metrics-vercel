@@ -792,3 +792,13 @@ date_utc,dimension,value,visitors,pageviews
 2026-12-02,country,US,1,1
 2026-12-02,deviceType,desktop,2,14
 2026-12-02,deviceType,mobile,1,1
+2026-12-03,route,/,8,12
+2026-12-03,route,/portfolio,8,11
+2026-12-03,route,/portfolio/[slug],5,16
+2026-12-03,route,/contacto,2,2
+2026-12-03,route,/servicios,1,1
+2026-12-03,referrerHostname,(directo/desconocido),8,37
+2026-12-03,referrerHostname,l.instagram.com,4,5
+2026-12-03,country,ES,8,42
+2026-12-03,deviceType,mobile,7,37
+2026-12-03,deviceType,desktop,1,5
