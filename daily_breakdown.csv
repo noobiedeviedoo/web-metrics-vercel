@@ -818,3 +818,9 @@ date_utc,dimension,value,visitors,pageviews
 2026-12-04,country,NL,1,3
 2026-12-04,deviceType,mobile,9,44
 2026-12-04,deviceType,desktop,2,12
+2026-12-05,route,/,1,1
+2026-12-05,route,/portfolio,1,1
+2026-12-05,referrerHostname,(directo/desconocido),1,1
+2026-12-05,referrerHostname,l.instagram.com,1,1
+2026-12-05,country,ES,1,2
+2026-12-05,deviceType,mobile,1,2
