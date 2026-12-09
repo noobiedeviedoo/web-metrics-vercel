@@ -838,3 +838,11 @@ date_utc,dimension,value,visitors,pageviews
 2026-12-07,country,US,2,2
 2026-12-07,deviceType,(directo/desconocido),1,1
 2026-12-07,deviceType,mobile,1,1
+2026-12-08,route,/portfolio/[slug],2,5
+2026-12-08,route,/,1,2
+2026-12-08,route,/portfolio,1,5
+2026-12-08,referrerHostname,(directo/desconocido),2,11
+2026-12-08,referrerHostname,sastrephoto.com,1,1
+2026-12-08,country,CO,1,1
+2026-12-08,country,ES,1,11
+2026-12-08,deviceType,mobile,2,12
