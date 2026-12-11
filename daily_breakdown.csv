@@ -852,3 +852,7 @@ date_utc,dimension,value,visitors,pageviews
 2026-12-09,country,ES,2,9
 2026-12-09,deviceType,desktop,1,8
 2026-12-09,deviceType,tablet,1,1
+2026-12-10,route,/,1,1
+2026-12-10,referrerHostname,(directo/desconocido),1,1
+2026-12-10,country,ES,1,1
+2026-12-10,deviceType,desktop,1,1
