@@ -881,3 +881,8 @@ date_utc,dimension,value,visitors,pageviews
 2026-12-15,country,ES,2,2
 2026-12-15,deviceType,desktop,1,1
 2026-12-15,deviceType,mobile,1,1
+2026-12-17,route,/,3,3
+2026-12-17,referrerHostname,(directo/desconocido),3,3
+2026-12-17,country,DE,3,3
+2026-12-17,deviceType,mobile,2,2
+2026-12-17,deviceType,desktop,1,1
