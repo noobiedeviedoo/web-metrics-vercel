@@ -886,3 +886,11 @@ date_utc,dimension,value,visitors,pageviews
 2026-12-17,country,DE,3,3
 2026-12-17,deviceType,mobile,2,2
 2026-12-17,deviceType,desktop,1,1
+2026-12-18,route,/,4,4
+2026-12-18,route,/404,1,1
+2026-12-18,referrerHostname,(directo/desconocido),5,5
+2026-12-18,country,DE,3,3
+2026-12-18,country,HK,1,1
+2026-12-18,country,MX,1,1
+2026-12-18,deviceType,desktop,3,3
+2026-12-18,deviceType,mobile,2,2
