@@ -894,3 +894,10 @@ date_utc,dimension,value,visitors,pageviews
 2026-12-18,country,MX,1,1
 2026-12-18,deviceType,desktop,3,3
 2026-12-18,deviceType,mobile,2,2
+2026-12-20,route,/,1,1
+2026-12-20,route,/[pagina],1,2
+2026-12-20,referrerHostname,(directo/desconocido),1,1
+2026-12-20,referrerHostname,google.com,1,2
+2026-12-20,country,ES,2,3
+2026-12-20,deviceType,desktop,1,1
+2026-12-20,deviceType,mobile,1,2
