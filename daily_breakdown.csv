@@ -901,3 +901,11 @@ date_utc,dimension,value,visitors,pageviews
 2026-12-20,country,ES,2,3
 2026-12-20,deviceType,desktop,1,1
 2026-12-20,deviceType,mobile,1,2
+2026-12-21,route,/,2,2
+2026-12-21,route,/servicios,1,1
+2026-12-21,referrerHostname,m.facebook.com,2,2
+2026-12-21,referrerHostname,(directo/desconocido),1,1
+2026-12-21,country,ES,1,1
+2026-12-21,country,IE,1,1
+2026-12-21,country,SE,1,1
+2026-12-21,deviceType,mobile,3,3
