@@ -909,3 +909,7 @@ date_utc,dimension,value,visitors,pageviews
 2026-12-21,country,IE,1,1
 2026-12-21,country,SE,1,1
 2026-12-21,deviceType,mobile,3,3
+2026-12-22,route,/,1,1
+2026-12-22,referrerHostname,google.com,1,1
+2026-12-22,country,ES,1,1
+2026-12-22,deviceType,mobile,1,1
