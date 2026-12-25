@@ -931,3 +931,8 @@ date_utc,dimension,value,visitors,pageviews
 2026-12-23,deviceType,desktop,7,7
 2026-12-23,deviceType,mobile,3,3
 2026-12-23,deviceType,(directo/desconocido),1,1
+2026-12-24,route,/servicios,2,2
+2026-12-24,referrerHostname,(directo/desconocido),2,2
+2026-12-24,country,US,2,2
+2026-12-24,deviceType,(directo/desconocido),1,1
+2026-12-24,deviceType,mobile,1,1
