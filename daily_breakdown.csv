@@ -940,3 +940,14 @@ date_utc,dimension,value,visitors,pageviews
 2026-12-25,referrerHostname,(directo/desconocido),1,1
 2026-12-25,country,AT,1,1
 2026-12-25,deviceType,mobile,1,1
+2026-12-27,route,/contacto,2,2
+2026-12-27,route,/portfolio/[slug],2,2
+2026-12-27,route,/aviso-legal,1,1
+2026-12-27,route,/cookies,1,1
+2026-12-27,referrerHostname,(directo/desconocido),6,6
+2026-12-27,country,SG,2,2
+2026-12-27,country,CN,1,1
+2026-12-27,country,DE,1,1
+2026-12-27,country,MX,1,1
+2026-12-27,country,US,1,1
+2026-12-27,deviceType,desktop,6,6
