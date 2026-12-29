@@ -951,3 +951,9 @@ date_utc,dimension,value,visitors,pageviews
 2026-12-27,country,MX,1,1
 2026-12-27,country,US,1,1
 2026-12-27,deviceType,desktop,6,6
+2026-12-28,route,/,1,3
+2026-12-28,route,/[pagina],1,1
+2026-12-28,referrerHostname,google.com,2,4
+2026-12-28,country,ES,2,4
+2026-12-28,deviceType,desktop,1,1
+2026-12-28,deviceType,mobile,1,3
